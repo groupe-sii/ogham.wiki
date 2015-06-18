@@ -11,3 +11,15 @@
       * Subject from template
       * Add attachments
       * HTML and text email
+  * Using with Spring
+* Configuration Guide
+  * Configure email
+  * Configure SMS
+* Extension Guide/Developer Guide
+  * Custom email implementation
+  * Custom SMS implementation
+  * Custom template engine
+  * Custom lookup resolver
+  * Custom message sender
+  * Custom messge interceptor
+* Roadmap
