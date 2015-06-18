@@ -11,6 +11,10 @@
       * Subject from template
       * Add attachments
       * HTML and text email
+    * How to send SMS
+      * General
+      * Using a template
+      * Long message
   * Using with Spring
 * Configuration Guide
   * Configure email
