@@ -1,15 +1,15 @@
 This guide show you samples for sending emails:
 
 1. [Basic email](#general)
-2. [Gmail sample](#gmail)
-3. [Using a template](#template)
-4. [Extract subject from template](#subject)
-5. [Add attachments](#attachment)
-6. [HTML and text email](#htmltext)
+2. [Gmail sample](#gmail-sample)
+3. [Using a template](#sending-email-with-template)
+4. [Extract subject from template](#sending-email-with-subject-from-template)
+5. [Add attachments](#sending-email-with-attachments)
+6. [HTML and text email](#sending-an-email-with-both-html-and-text)
 
 The samples are available in the [sample-standard-usage sub-project](https://github.com/groupe-sii/notification-module/tree/master/sample-standard-usage).
 
-# <a href="#general"></a>General
+# General
 
 This sample shows how to send a basic email. The sample is available [here](sample-standard-usage/src/main/java/fr/sii/notification/sample/standard/email/BasicSample.java).
 
