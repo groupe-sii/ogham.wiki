@@ -1,6 +1,6 @@
 * [Home](https://github.com/groupe-sii/notification-module/wiki)
   * [Why ?](https://github.com/groupe-sii/notification-module/wiki/Why-%3F)
-  * [Features](https://github.com/groupe-sii/notification-module/wiki/Features)
+  * [Features and hidden complexity](https://github.com/groupe-sii/notification-module/wiki/Features)
 * User Guide
   * Standard usage
     * Maven integration
