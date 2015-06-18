@@ -1,0 +1,14 @@
+- send an email
+  - basic email
+  - email with templated content
+  - email with attachments
+- send a SMS
+  - basic SMS
+  - SMS with templated content
+- managing lookup prefixes like JNDI
+  - for templates
+  - for attachments
+- automatic configuration
+  - automatically detect email implementation to use
+  - automatically detect SMS implementation to use
+  - automatically detect template engine to use
