@@ -4,10 +4,7 @@
 * [User Guide](https://github.com/groupe-sii/notification-module/wiki/User-Guide)
   * [Integration](https://github.com/groupe-sii/notification-module/wiki/Integration)
   * [How to send email](https://github.com/groupe-sii/notification-module/wiki/How-to-send-email)
-  * How to send SMS
-    * General
-    * Using a template
-    * Long message
+  * [How to send SMS](https://github.com/groupe-sii/notification-module/wiki/How-to-send-SMS)
 * Configuration Guide
   * Configure email
   * Configure SMS
