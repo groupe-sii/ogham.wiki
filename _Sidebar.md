@@ -1,15 +1,9 @@
 * [Home](https://github.com/groupe-sii/notification-module/wiki)
   * [Why ?](https://github.com/groupe-sii/notification-module/wiki/Why-%3F)
   * [Features and hidden complexity](https://github.com/groupe-sii/notification-module/wiki/Features)
-* User Guide
+* [User Guide](https://github.com/groupe-sii/notification-module/wiki/User-Guide)
   * Integration
-  * How to send email
-    * General sample
-    * Gmail sample
-    * Using a template
-    * Subject from template
-    * Add attachments
-    * HTML and text email
+  * [How to send email](https://github.com/groupe-sii/notification-module/wiki/How-to-send-email)
   * How to send SMS
     * General
     * Using a template
