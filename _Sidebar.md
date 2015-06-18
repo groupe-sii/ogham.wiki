@@ -2,7 +2,7 @@
   * [Why ?](https://github.com/groupe-sii/notification-module/wiki/Why-%3F)
   * [Features and hidden complexity](https://github.com/groupe-sii/notification-module/wiki/Features)
 * [User Guide](https://github.com/groupe-sii/notification-module/wiki/User-Guide)
-  * Integration
+  * [Integration](https://github.com/groupe-sii/notification-module/wiki/Integration)
   * [How to send email](https://github.com/groupe-sii/notification-module/wiki/How-to-send-email)
   * How to send SMS
     * General
