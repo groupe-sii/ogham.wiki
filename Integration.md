@@ -1,6 +1,6 @@
 # Maven integration
 
-To include the library in your project, you just have to include the dependency to your pom.xml:
+To include the library in your project, you just have to add the dependency to your pom.xml:
 
 ```xml
   ...
