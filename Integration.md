@@ -7,9 +7,9 @@ To include the library in your project, you just have to add the dependency to y
 	<dependencies>
 	  ...
 		<dependency>
-			<groupId>fr.sii.notification</groupId>
-			<artifactId>notification-core</artifactId>
-			<version>${notification-module.version}</version>
+			<groupId>fr.sii.ogham</groupId>
+			<artifactId>ogham-core</artifactId>
+			<version>${ogham-module.version}</version>
 		</dependency>
 		...
 	</dependencies>
