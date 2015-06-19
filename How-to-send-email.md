@@ -7,11 +7,11 @@ This guide show you samples for sending emails:
 5. [Add attachments](#sending-email-with-attachments)
 6. [HTML and text email](#sending-an-email-with-both-html-and-text)
 
-The samples are available in the [sample-standard-usage sub-project](https://github.com/groupe-sii/notification-module/tree/master/sample-standard-usage).
+The samples are available in the [sample-standard-usage sub-project](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage).
 
 # General
 
-This sample shows how to send a basic email. The sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/BasicSample.java).
+This sample shows how to send a basic email. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/BasicSample.java).
 
 The first lines configure the properties that will be used by the sender.
 Then you must create the service. You can use the MessagingBuilder to help you to create the service.
@@ -54,7 +54,7 @@ public class BasicSample {
 
 ## SSL
 
-This sample shows how to send a basic email through GMail. The sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/gmail/BasicGmailSSLSample.java).
+This sample shows how to send a basic email through GMail. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/gmail/BasicGmailSSLSample.java).
 
 The first lines configure the properties that will be used by the sender.
 Then you must create the service. You can use the MessagingBuilder to help you to create the service.
@@ -100,7 +100,7 @@ public class BasicGmailSSLSample {
 
 # <a href="#template"></a>Sending email with template
 
-This sample shows how to send an email with a content following a template engine language. The sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java).
+This sample shows how to send an email with a content following a template engine language. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java).
 
 The first lines configure the properties that will be used by the sender.
 Then you must create the service. You can use the MessagingBuilder to help you to create the service.
@@ -157,7 +157,7 @@ Here is the templated content:
 
 ```
 
-The template is available [here](sample-standard-usage/src/main/resources/template/thymeleaf/simple.html)
+The template is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simple.html)
 
 # <a href="#subject"></a>Sending email with subject from template
 
@@ -213,11 +213,11 @@ Here is the templated content :
 
 ```
 
-You can look directly at the sample codes: [Java](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java) and [HTML](sample-standard-usage/src/main/resources/template/thymeleaf/simpleWithSubject.html).
+You can look directly at the sample codes: [Java](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java) and [HTML](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simpleWithSubject.html).
 
 # <a href="#attachment"></a>sending email with attachments
 
-This sample shows how to send an email with attached file. The sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/WithAttachmentSample.java)
+This sample shows how to send an email with attached file. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/WithAttachmentSample.java)
 
 The first lines configure the properties that will be used by the sender.
 Then you must create the service. You can use the MessagingBuilder to help you to create the service.
@@ -257,7 +257,7 @@ public class WithAttachmentSample {
 
 Sending an email with HTML content **and** text content might be really important, at least for smartphones. When a smartphone receives an email, it displays the sender, the subject and also a preview of the message, using the text alternative. If the message is only HTML, the preview might be unreadable.
 
-This sample shows how to provide both HTML content and text content. This sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlAndTextSample.java).
+This sample shows how to provide both HTML content and text content. This sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlAndTextSample.java).
 
 package fr.sii.ogham.sample.standard.email;
 
@@ -291,7 +291,7 @@ public class HtmlAndTextSample {
 }
 ```
 
-This sample shows how to provide both HTML content and text content following a template engine language. The sample shows the shorthand version that avoids specifying twice the path to the template. This sample is available [here](sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlAndTextTemplateSample.java).
+This sample shows how to provide both HTML content and text content following a template engine language. The sample shows the shorthand version that avoids specifying twice the path to the template. This sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlAndTextTemplateSample.java).
 
 ```java
 package fr.sii.ogham.sample.standard.email;
@@ -327,7 +327,7 @@ public class HtmlAndTextTemplateSample {
 }
 ```
 
-Here is the content of the HTML template (available [here](sample-standard-usage/src/main/resources/template/thymeleaf/simple.html)):
+Here is the content of the HTML template (available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simple.html)):
 
 ```html
 <!DOCTYPE html>
