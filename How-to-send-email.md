@@ -342,7 +342,7 @@ Here is the content of the HTML template (available [here](https://github.com/gr
 </html>
 ```
 
-And the templated content (available [here](sample-standard-usage/src/main/resources/template/thymeleaf/simple.txt)):
+And the templated content (available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simple.txt)):
 
 ```html
 <html xmlns:th="http://www.thymeleaf.org" th:inline="text" th:remove="tag">
