@@ -6,7 +6,7 @@
   * [How to send email](https://github.com/groupe-sii/notification-module/wiki/How-to-send-email)
   * [How to send SMS](https://github.com/groupe-sii/notification-module/wiki/How-to-send-SMS)
 * [Configuration Guide](https://github.com/groupe-sii/ogham/wiki/Configuration-Guide)
-  * Configure email
+  * [Configure email](https://github.com/groupe-sii/ogham/wiki/Configure-email)
   * Configure SMS
   * Configure template engines
 * [Extension Guide/Developer Guide](https://github.com/groupe-sii/ogham/wiki/Extension-Guide)
