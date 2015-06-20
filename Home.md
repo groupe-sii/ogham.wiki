@@ -10,5 +10,5 @@ It is a reusable Java library in charge of sending any kind of message (email, S
 2. [Features and hidden complexity](https://github.com/groupe-sii/notification-module/wiki/Features)
 3. [User Guide](https://github.com/groupe-sii/notification-module/wiki/User-Guide)
 4. [Configuration Guide](https://github.com/groupe-sii/ogham/wiki/Configuration-Guide)
-5. Extension Guide/Developer Guide
+5. [Extension Guide/Developer Guide](https://github.com/groupe-sii/ogham/wiki/Extension-Guide)
 6. Roadmap
