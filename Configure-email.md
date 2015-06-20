@@ -1,0 +1,1 @@
+This section describes available configuration for email
