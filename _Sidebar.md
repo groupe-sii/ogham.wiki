@@ -8,7 +8,7 @@
 * [Configuration Guide](https://github.com/groupe-sii/ogham/wiki/Configuration-Guide)
   * Configure email
   * Configure SMS
-* Extension Guide/Developer Guide
+* [Extension Guide/Developer Guide](https://github.com/groupe-sii/ogham/wiki/Extension-Guide)
   * Custom email implementation
   * Custom SMS implementation
   * Custom template engine
