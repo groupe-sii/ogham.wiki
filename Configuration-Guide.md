@@ -387,34 +387,6 @@ The library is able to handle many ways to send the same message. For example, s
 The library is using conditions to select the implementation to use at runtime. This section shows how the implementations are selected.
 The box colored in grey are implementations that are not available for the moment.
 
-## Exclude dependency
-
-You may want to exclude some implementation libraries due to license not appropriate for example. You can do it directly from your POM by excluding the unwanted dependencies. This is an example if you don't need to send email using SMTP and you don't want to have Java Mail dependency:
-
-```xml
-  ...
-	<dependencies>
-	  ...
-		<dependency>
-			<groupId>fr.sii.ogham</groupId>
-			<artifactId>ogham-core</artifactId>
-			<version>${ogham-module.version}</version>
-			<exclusions>
-				<exclusion>
-					<groupId>com.sun.mail</groupId>
-					<artifactId>javax.mail</artifactId>
-				</exclusion>
-				<exclusion>
-					<groupId>javax.mail</groupId>
-					<artifactId>javax.mail-api</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		...
-	</dependencies>
-	...
-```
-
 
 ## Select email implementation
 
@@ -506,3 +478,33 @@ public class BasicSample {
 ![SMS implementations selection](images/sms_implementations.png)
 
 Currently, only Cloudhopper SMPP is implemented. Other implementations will be available soon.
+
+
+## Exclude dependency
+
+You may want to exclude some implementation libraries due to license not appropriate for example. You can do it directly from your POM by excluding the unwanted dependencies. This is an example if you don't need to send email using SMTP and you don't want to have Java Mail dependency:
+
+```xml
+  ...
+	<dependencies>
+	  ...
+		<dependency>
+			<groupId>fr.sii.ogham</groupId>
+			<artifactId>ogham-core</artifactId>
+			<version>${ogham-module.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>com.sun.mail</groupId>
+					<artifactId>javax.mail</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>javax.mail</groupId>
+					<artifactId>javax.mail-api</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		...
+	</dependencies>
+	...
+```
+
