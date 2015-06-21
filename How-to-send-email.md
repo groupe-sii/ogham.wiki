@@ -9,6 +9,8 @@ This guide show you samples for sending emails:
 
 The samples are available in the [sample-standard-usage sub-project](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage).
 
+All samples shown bellow are using SMTP for sending email. See [select implementation](https://github.com/groupe-sii/ogham/wiki/Configuration-Guide#select-implementation) to know other ways to send email.
+
 # General
 
 This sample shows how to send a basic email. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/BasicSample.java).

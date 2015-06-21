@@ -8,7 +8,7 @@ Is email the only possible message type ? No, so why not sending SMS, Tweet, SNM
 
 These libraries are stick to frameworks or libraries so you can't use the same code if you don't use the same framework or libraries.
 
-# The notification-module
+# The ogham module
 
 This module is designed for handling any kind of message the same way. It can provide several implementations for the same message type. It selects the best implementation based on the classpath or properties for example. You can add your own implementation.
 
