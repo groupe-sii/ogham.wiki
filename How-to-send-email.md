@@ -52,7 +52,7 @@ public class BasicSample {
 ```
 
 
-# <a href="#gmail"></a>Gmail sample
+# Gmail sample
 
 ## SSL
 
@@ -100,7 +100,7 @@ public class BasicGmailSSLSample {
 
 ```
 
-# <a href="#template"></a>Sending email with template
+# Sending email with template
 
 This sample shows how to send an email with a content following a template engine language. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java).
 
@@ -161,7 +161,7 @@ Here is the templated content:
 
 The template is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simple.html)
 
-# <a href="#subject"></a>Sending email with subject from template
+# Sending email with subject from template
 
 This sample is a variant of the previous one. It allows you to directly use the HTML title as subject of your email. It may be useful to use variables in the subject too, to mutualize the code and to avoid to create a new file just for one line.
 
@@ -217,7 +217,7 @@ Here is the templated content :
 
 You can look directly at the sample codes: [Java](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/HtmlTemplateSample.java) and [HTML](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/simpleWithSubject.html).
 
-# <a href="#attachment"></a>sending email with attachments
+# Sending email with attachments
 
 This sample shows how to send an email with attached file. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/WithAttachmentSample.java)
 
@@ -255,7 +255,8 @@ public class WithAttachmentSample {
 
 }
 ```
-# <a href="#htmltext"></a>Sending an email with both HTML and text
+
+# Sending an email with both HTML and text
 
 Sending an email with HTML content **and** text content might be really important, at least for smartphones. When a smartphone receives an email, it displays the sender, the subject and also a preview of the message, using the text alternative. If the message is only HTML, the preview might be unreadable.
 

@@ -18,4 +18,5 @@
   * Custom message sender
   * Custom messge interceptor
 * [Contribution Guide](https://github.com/groupe-sii/ogham/wiki/Contribution-Guide)
+* [Javadoc](http://groupe-sii.github.io/ogham/0.0.1-SNAPSHOT/apidocs/index.html)
 * Roadmap

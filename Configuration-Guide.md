@@ -1,3 +1,20 @@
+* [Configure using properties](#configure-using-properties)
+  * [Manual properties](#manual-properties)
+  * [Properties in a file](#properties-in-a-file)
+  * [System properties](#system-properties)
+  * [Properties in file merged with System properties](#properties-in-file-merged-with-system-properties)
+* [Email configuration](#email-configuration)
+  * [Configure sender/from address](#globally-configure-sender-address)
+  * [Configure username and password](#configure-username-and-password)
+* [SMS configuration](#sms-configuration)
+  * [Configure sender/from phone numer](#globally-configure-sender-phone-number)
+  * [Configure SMPP](#configure-smpp)
+* [Template engines configuration](#template-engines-configuration)
+  * [Use prefix and suffix](#use-prefix-and-suffix)
+* [Select implementations](#select-implementation)
+  * [Select email implementation](#select-email-implementation)
+  * [Select SMS implementation](#select-sms-implementation)
+
 # Configure using properties
 
 Configuration values can be provided by using builders. The builders can either use manually provided properties or
@@ -79,6 +96,69 @@ This will configure the messaging service using your custom properties first and
 
 You can configure sender address for all sent email by setting the property `ogham.email.from`. The value can either be an email address (`user@domain.host`) or an address with personal information (`User Name <user@domain.host>`). This property is used for every implementation.
 
+Example:
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.message.Email;
+
+public class BasicSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		// ...
+		properties.put("ogham.email.from", "foo.bar@test.com");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email
+		service.send(new Email("subject", "email content", "<recipient address>"));
+		// => the sender address is "foo.bar@test.com"
+	}
+
+}
+```
+
+This global address is used only if nothing is specified in the email. If you explicitly set the sender address in the email constructor or using the setter, this value is used instead of the global one.
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.message.Email;
+import fr.sii.ogham.email.message.EmailAddress;
+
+public class BasicSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		// ...
+		properties.put("ogham.email.from", "foo.bar@test.com");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email
+		service.send(new Email("subject", "email content", new EmailAddress("override@test.com"), "<recipient address>"));
+		// => the sender address is "override@test.com"
+	}
+
+}
+```
+
 ## Configure username and password
 
 Some SMTP servers need credentials. When using Java Mail API, you need to provide an `Authenticator`. 
@@ -128,11 +208,170 @@ public class BasicGmailSSLSample {
 
 # SMS configuration
 
+## Globally configure sender phone number
+
+Ogham lets you set the sender phone number directly into properties. This phone number is automatically used for all sent SMS: 
+
+```java
+package fr.sii.ogham.sample.standard.sms;
+
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.sms.message.Sms;
+
+public class BasicSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		// ...
+		properties.setProperty("ogham.sms.from", "060504030201");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the sms
+		service.send(new Sms("sms content", "<recipient phone number>"));
+		// => sender phone number is "060504030201"
+	}
+
+}
+```
+
+If you specify the sender phone number, this value is used instead of the global one:
+
+
+```java
+package fr.sii.ogham.sample.standard.sms;
+
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.sms.message.Sender;
+import fr.sii.ogham.sms.message.Sms;
+
+public class BasicSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		// ...
+		properties.setProperty("ogham.sms.from", "060504030201");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the sms
+		service.send(new Sms("sms content", new Sender("010203040506"), "<recipient phone number>"));
+		// the sender phone number is "010203040506"
+	}
+
+}
+
+```
+
+## Configure SMPP
+
+[SMPP](http://en.wikipedia.org/wiki/Short_Message_Peer-to-Peer) is the standard protocol to send SMS. SMPP is quite complex and has many configurable properties:
+
+| Property                                             | Description                                                                    | Required | Default value |
+|------------------------------------------------------|--------------------------------------------------------------------------------|:--------:|:-------------:|
+| ogham.sms.smpp.host                                  | The host of the SMPP or SMSC server                                            |   Yes    |               |
+| ogham.sms.smpp.port                                  | The port of the SMPP or SMSC server                                            |   Yes    |               |
+| ogham.sms.smpp.systemId                              | The system identifier used for authenticating                                  |   Yes    |               |
+| ogham.sms.smpp.password                              | The password for the system identifier                                         |   Yes    |               |
+| ogham.sms.smpp.window.size                           | Message exchange may be synchronous, where each peer waits for a response for  |   No     |       1       |
+|                                                      | each PDU being sent, or asynchronous, where multiple requests can be issued 7  |          |               |
+|                                                      | without waiting and acknowledged in a skew order by the other peer; the number |          |               |
+|                                                      | of unacknowledged requests is called a window                                  |          |               |
+| ogham.sms.smpp.window.monitor.interval               | Time to wait between two window checks                                         |   No     |   disabled    |
+| ogham.sms.smpp.timeout.connection                    | The timeout TCP/IP connection for SMPP session                                 |   No     |  10 seconds   |
+| ogham.sms.smpp.timeout.bind                          | The maximum time to wait for the bind response                                 |   No     |   5 seconds   |
+| ogham.sms.smpp.timeout.unbind                        | The maximum time to wait for unbind response                                   |   No     |   5 seconds   |
+| ogham.sms.smpp.timeout.request                       | The maximum time to wait for an endpoint to respond to a request               |   No     |   disabled    |
+| ogham.sms.smpp.timeout.window                        | The maximum time to wait for window response                                   |   No     |   1 minute    |
 
 
 # Template engines configuration
 
+## Use prefix and suffix
 
+In order to organize your templates and put them at one location, you can set a prefix for templates. This can be done using properties.
+
+Here is the sample without prefix and suffix:
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.util.Properties;
+
+import fr.sii.ogham.context.SimpleBean;
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.message.content.TemplateContent;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.message.Email;
+
+public class HtmlTemplateSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		properties.setProperty("mail.smtp.host", "<your server host>");
+		properties.setProperty("mail.smtp.port", "<your server port>");
+		properties.setProperty("ogham.email.from", "<email address to display for the sender user>");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email
+		service.send(new Email("subject", new TemplateContent("classpath:/template/thymeleaf/simple.html", new SimpleBean("foo", 42)), "<recipient address>"));
+	}
+
+}
+```
+
+And now adding the properties:
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.util.Properties;
+
+import fr.sii.ogham.context.SimpleBean;
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.message.content.TemplateContent;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.message.Email;
+
+public class HtmlTemplateSample {
+
+	public static void main(String[] args) throws MessagingException {
+		// configure properties (could be stored in a properties file or defined
+		// in System properties)
+		Properties properties = new Properties();
+		properties.setProperty("mail.smtp.host", "<your server host>");
+		properties.setProperty("mail.smtp.port", "<your server port>");
+		properties.setProperty("ogham.template.prefix", "/template/thymeleaf/");
+		properties.setProperty("ogham.template.suffix", ".html");
+		properties.setProperty("ogham.email.from", "<email address to display for the sender user>");
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email
+		service.send(new Email("subject", new TemplateContent("classpath:simple", new SimpleBean("foo", 42)), "<recipient address>"));
+	}
+
+}
+```
+
+It allows you to use a simple name for the template instead of the full path
 
 # Select implementation
 
@@ -261,3 +500,9 @@ public class BasicSample {
 
 }
 ```
+
+## Select SMS implementation
+
+![SMS implementations selection](images/sms_implementations.png)
+
+Currently, only Cloudhopper SMPP is implemented. Other implementations will be available soon.
