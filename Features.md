@@ -19,7 +19,8 @@
 
 # Hidden complexity
 
-One of the main aim of the library is to hide the implementation complexity and provide automatic behaviors to simplify the development.
+One of the main aim of the library is to hide the implementation complexity. It provides automatic behaviors to simplify the development and focus on useful code.
+
 
 ## Email
 
