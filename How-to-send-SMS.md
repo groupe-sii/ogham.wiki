@@ -40,7 +40,7 @@ public class BasicSample {
 }
 ```
 
-If you prefre, you can also use the fluent API:
+If you prefer, you can also use the fluent API:
 
 ```java
 package fr.sii.ogham.sample.standard.sms;
