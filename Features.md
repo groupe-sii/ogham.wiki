@@ -1,20 +1,46 @@
 # List of features
 
-- Send an email
-  - Basic email
-  - Email with templated content
-  - Email with attachments
-  - Both HTML and text content
-- Send a SMS
-  - Basic SMS
-  - SMS with templated content
-- Managing lookup prefixes like JNDI
-  - For templates
-  - For attachments
-- Automatic configuration
-  - Automatically detect email implementation to use
-  - Automatically detect SMS implementation to use
-  - Automatically detect template engine to use
+**Send email**
+
+* [Basic email](http://groupe-sii.github.io/ogham/usage/how-to-send-email.html)
+* [Email with template](http://groupe-sii.github.io/ogham/usage/how-to-send-email.html#using-a-template)
+* [Email with attachments](http://groupe-sii.github.io/ogham/usage/how-to-send-email.html#attachments)
+* [Both HTML and text content](http://groupe-sii.github.io/ogham/usage/how-to-send-email.html#both-html-and-text)
+* [Extract subject from template](http://groupe-sii.github.io/ogham/usage/how-to-send-email.html#sending-email-with-subject-from-template)
+
+**Send SMS**
+
+* [Basic SMS](http://groupe-sii.github.io/ogham/usage/how-to-send-sms.html)
+* [SMS with template](http://groupe-sii.github.io/ogham/usage/how-to-send-sms.html#using-a-template)
+* Extract subject from template
+
+**Templating**
+
+* Multi-template engine support
+* [Internalize template CSS and images for you](http://groupe-sii.github.io/ogham/features/hidden-complexity.html#inline-css-and-images)
+
+**Managing lookup prefixes like JNDI**
+
+* For templates
+* For resources
+* For attachments
+
+**Automatic configuration**
+
+* [Automatically detect email implementation to use](http://groupe-sii.github.io/ogham/config/select-implementation.html#email)
+* [Automatically detect SMS implementation to use](http://groupe-sii.github.io/ogham/config/select-implementation.html#sms)
+* Automatically detect template engine to use
+
+**Integration with Spring**
+
+* [Integration with Spring Boot](http://groupe-sii.github.io/ogham/usage/integration.html#integrate-with-spring-boot)
+* [Manual integration](http://groupe-sii.github.io/ogham/usage/integration.html#manual-integration-with-spring)
+
+**Extensible**
+
+* Add your own message sender
+* Integrate your own template engine
+* Many other possible extensions
 
 
 # Hidden complexity

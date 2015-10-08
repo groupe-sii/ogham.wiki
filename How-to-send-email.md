@@ -79,7 +79,10 @@ public class BasicSample {
 		// provided properties
 		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
 		// send the email
-		service.send(new Email().subject("subject").content("email content").to("<recipient address>"));
+		service.send(new Email().
+							subject("subject").
+							content("email content").
+							to("<recipient address>"));
 	}
 
 }
