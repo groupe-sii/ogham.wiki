@@ -1,8 +1,9 @@
 This guide shows you samples for sending SMS messages:
 
 1. [Basic SMS](#general)
-2. [Using a template](#sending-sms-with-template)
-3. [Long SMS](#sending-a-long-sms)
+2. [Use properties file](#load-properties-from-file)
+3. [Using a template](#sending-sms-with-template)
+4. [Long SMS](#sending-a-long-sms)
 
 # General
 
@@ -75,7 +76,53 @@ public class BasicSample {
 }
 ```
 
+# Load properties from file
 
+This sample shows how to send a basic email. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/sms/BasicSampleExternalProperties.java).
+
+If you want to put properties in a configuration file, you can create a properties file (sms.properties for example) in src/main/resources folder with the following content:
+
+```ini
+ogham.sms.smpp.host<your server host>
+ogham.sms.smpp.port=<your server port>
+ogham.sms.smpp.systemId=<your server system ID>
+ogham.sms.smpp.password=<your server password>
+ogham.sms.from=<phone number to display for the sender>
+```
+
+And then load these properties before creating messaging service:
+
+```java
+package fr.sii.ogham.sample.standard.sms;
+
+import java.io.IOException;
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.sms.message.Sms;
+
+public class BasicSampleExternalProperties {
+
+	public static void main(String[] args) throws MessagingException, IOException {
+		// load properties (available at src/main/resources)
+		Properties properties = new Properties();
+		properties.load(BasicSampleExternalProperties.class.getResourceAsStream("/sms.properties"));
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the sms
+		service.send(new Sms("sms content", "<recipient phone number>"));
+		// or using fluent API
+		service.send(new Sms().
+						content("sms content").
+						to("<recipient phone number>"));
+	}
+
+}
+
+```
 
 # Sending SMS with template
 

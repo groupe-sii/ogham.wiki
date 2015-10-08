@@ -1,11 +1,13 @@
 This guide show you samples for sending emails:
 
 1. [Basic email](#general)
-2. [Gmail sample](#gmail-sample)
-3. [Using a template](#sending-email-with-template)
-4. [Extract subject from template](#sending-email-with-subject-from-template)
-5. [Add attachments](#sending-email-with-attachments)
-6. [HTML and text email](#sending-an-email-with-both-html-and-text)
+2. [Use properties file](#load-properties-from-file)
+3. [Gmail sample](#gmail-sample)
+4. [Using a template](#sending-email-with-template)
+5. [Extract subject from template](#sending-email-with-subject-from-template)
+6. [Add attachments](#sending-email-with-attachments)
+7. [HTML and text email](#sending-an-email-with-both-html-and-text)
+8. [Full sample](#full-sample)
 
 The samples are available in the [sample-standard-usage sub-project](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage).
 
@@ -78,6 +80,52 @@ public class BasicSample {
 		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
 		// send the email
 		service.send(new Email().subject("subject").content("email content").to("<recipient address>"));
+	}
+
+}
+```
+
+# Load properties from file
+
+This sample shows how to send a basic email. The sample is available [here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/BasicSampleExternalProperties.java).
+
+If you want to put properties in a configuration file, you can create a properties file (email.properties for example) in src/main/resources folder with the following content:
+
+```ini
+mail.smtp.host=<your server host>
+mail.smtp.port=<your server port>
+ogham.email.from=<email address to display for the sender user>
+```
+
+And then load these properties before creating messaging service:
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.io.IOException;
+import java.util.Properties;
+
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.message.Email;
+
+public class BasicSampleExternalProperties {
+
+	public static void main(String[] args) throws MessagingException, IOException {
+		// load properties (available at src/main/resources)
+		Properties properties = new Properties();
+		properties.load(BasicSampleExternalProperties.class.getResourceAsStream("/email.properties"));
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email
+		service.send(new Email("subject", "email content", "<recipient address>"));
+		// or using fluent API
+		service.send(new Email().
+						subject("subject").
+						content("email content").
+						to("<recipient address>"));
 	}
 
 }
@@ -610,3 +658,120 @@ And the templated content (available [here](https://github.com/groupe-sii/ogham/
 [[${value}]]
 </html>
 ```
+
+# Full sample
+
+This sample combines all features:
+
+- Uses templates (HTML and text templates)
+- HTML template includes page fragments
+- HTML template references external CSS and images
+- The subject is directly extracted from template
+- The email is sent with one attachment
+
+
+Here is the Java code ([available here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/java/fr/sii/ogham/sample/standard/email/FullSample.java)):
+
+
+```java
+package fr.sii.ogham.sample.standard.email;
+
+import java.io.IOException;
+import java.util.Properties;
+
+import fr.sii.ogham.context.SimpleBean;
+import fr.sii.ogham.core.builder.MessagingBuilder;
+import fr.sii.ogham.core.exception.MessagingException;
+import fr.sii.ogham.core.message.content.MultiTemplateContent;
+import fr.sii.ogham.core.service.MessagingService;
+import fr.sii.ogham.email.attachment.Attachment;
+import fr.sii.ogham.email.message.Email;
+
+public class FullSample {
+
+	public static void main(String[] args) throws MessagingException, IOException {
+		// configure properties from file
+		Properties properties = new Properties();
+		properties.load(FullSample.class.getResourceAsStream("/email-template.properties"));
+		// Instantiate the messaging service using default behavior and
+		// provided properties
+		MessagingService service = new MessagingBuilder().useAllDefaults(properties).build();
+		// send the email using fluent API
+		// @formatter:off
+		service.send(new Email().
+						content(new MultiTemplateContent("full", new SimpleBean("foo", 42))).
+						to("<recipient address>").
+						attach(new Attachment("/attachment/test.pdf")));
+		// @formatter:on
+	}
+
+}
+```
+
+The loaded property file content:
+
+```ini
+# general SMTP server
+mail.smtp.host=<your server host>
+mail.smtp.port=<your server port>
+# using with Gmail
+#mail.smtp.auth=true
+#mail.smtp.host=smtp.gmail.com
+#mail.smtp.port=465
+#mail.smtp.socketFactory.port=465
+#mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
+#ogham.email.authenticator.username=<your gmail username>
+#ogham.email.authenticator.password=<your gmail password>
+
+
+# ogham additional properties
+ogham.email.from=<sender email address>
+ogham.email.template.prefix=/template/thymeleaf/email/
+```
+
+The HTML template content is [available here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/email/full.html). The content of the HTML is not displayed entirely. Just useful parts are shown here:
+
+```html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<!-- Load fragment that contains external CSS -->
+<head th:replace="fragments/header.html :: header">&nbsp;</head>
+<body id="body_2a02_0">
+	...
+		<!-- Use image -->
+		<img src="classpath:/resources/images/h1.gif" alt="Creating Email Magic" width="300" height="230" />
+	...
+		<!-- Use of variables and CSS classes that will be interned -->
+		<tr>
+			<td id="td_2a02_3">
+				<span class="name" th:text="${name}">${name}</span>
+			</td>
+		</tr>
+		<tr>
+			<td id="td_2a02_4" class="value" th:text="${value}">
+			</td>
+		</tr>
+	...
+```
+
+Now the content of the header ([available here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/email/fragments/header.html)). The header contains the subject of the email (with title tag) and references external CSS files that will be interned directly in the HTML:
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head th:fragment="header">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>Full Sample</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<link href="classpath:/resources/css/external1.css" rel="stylesheet" />
+		<link href="classpath:/resources/css/external2.css" rel="stylesheet" />
+	</head>
+</html>
+```
+
+The content of the CSS files are not displayed here but [can be found in samples](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/resources/css/). Useful classes are `name` and `value`.
+
+The text template is [available here](https://github.com/groupe-sii/ogham/tree/master/sample-standard-usage/src/main/resources/template/thymeleaf/email/full.txt).
+
+
+
