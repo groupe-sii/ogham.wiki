@@ -11,7 +11,7 @@ To use Ogham and let Spring Boot auto-configuration mechanism handle integration
 		<dependency>
 			<groupId>fr.sii.ogham</groupId>
 			<artifactId>ogham-spring</artifactId>
-			<version>1.0.0</version>
+			<version>1.1.0</version>
 		</dependency>
 		...
 	</dependencies>
@@ -49,7 +49,7 @@ To use Ogham without Spring Boot, you have to first add the dependency to your p
 		<dependency>
 			<groupId>fr.sii.ogham</groupId>
 			<artifactId>ogham-spring</artifactId>
-			<version>1.0.0</version>
+			<version>1.1.0</version>
 		</dependency>
 		...
 	</dependencies>
